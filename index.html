@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HVHTOOL | Rainbow Vibe Coder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #5865F2;
+            --yt-color: #FF0000;
+            --web-color: #00d2ff;
+            --bg-color: #050811;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            cursor: url('https://images-ext-1.discordapp.net/external/vT97qwu2-VFznZf3U00qoU12lwjNAWZs5eIzg28AAhM/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1496710630713987188/7cefa11ba0e09f88a6d8c7c2ee064eb1.png?format=webp&quality=lossless&width=32&height=32'), auto;
+        }
+
+        a, button, .link-item, #music-control {
+            cursor: url('https://images-ext-1.discordapp.net/external/vT97qwu2-VFznZf3U00qoU12lwjNAWZs5eIzg28AAhM/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1496710630713987188/7cefa11ba0e09f88a6d8c7c2ee064eb1.png?format=webp&quality=lossless&width=32&height=32'), pointer;
+        }
+
+        /* LOGO XOAY TRÒN LIÊN TỤC */
+        @keyframes rotateLogo {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-color);
+            margin-bottom: 1rem;
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.3);
+            animation: rotateLogo 5s linear infinite; 
+            /* translateZ nằm ở đây để giữ hiệu ứng nổi 3D */
+            transform: translateZ(60px);
+        }
+
+        .tilt-container { perspective: 1000px; z-index: 10; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            max-width: 350px;
+            width: 90%;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        h1 { font-size: 1.8rem; margin: 0; transform: translateZ(40px); letter-spacing: 2px; }
+        .job-title { color: var(--web-color); font-size: 0.8rem; margin: 10px 0; transform: translateZ(30px); }
+        .achievement { font-size: 0.8rem; color: #fbbf24; background: rgba(251, 191, 36, 0.1); padding: 5px 12px; border-radius: 20px; display: inline-block; margin-bottom: 20px; transform: translateZ(25px); }
+
+        .links { display: flex; flex-direction: column; gap: 12px; transform: translateZ(20px); }
+        .link-item {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            text-decoration: none; color: white; background: rgba(255, 255, 255, 0.07);
+            padding: 12px; border-radius: 12px; transition: 0.3s;
+        }
+        .link-web:hover { background: var(--web-color); }
+        .link-yt:hover { background: var(--yt-color); }
+        .link-dc:hover { background: var(--primary-color); }
+
+        /* Nút âm thanh */
+        #music-control {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 100;
+            color: white;
+        }
+
+        .rainbow-particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 1;
+            transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="music-control">
+        <i id="music-icon" class="fa-solid fa-play"></i>
+    </div>
+
+    <!-- AUDIO LOOP & AUTOPLAY -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://files.catbox.moe/5wor1e.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="tilt-container" id="tiltContainer">
+        <div class="card" id="card">
+            <img src="https://images-ext-1.discordapp.net/external/wrS3XebFMWGcKJ6fuPSUE7JSVUefDRr5aDN-JhVVkY8/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1216276949341573180/ef84d0bf175d08ea95b1a1d8fb750ab3.png?format=webp&quality=lossless&width=576&height=576" 
+                 alt="HVHTOOL" class="profile-img">
+
+            <h1>HVHTOOL</h1>
+            <div class="job-title">Vibe Coder</div>
+            <div class="achievement">🏆 1 ngày 36 quả lọ</div>
+
+            <div class="links">
+                <a href="https://dichvumxh.store/" target="_blank" class="link-item link-web">
+                    <i class="fa-solid fa-globe"></i> Website Dịch Vụ
+                </a>
+                <a href="https://www.youtube.com/@HVHTOOL" target="_blank" class="link-item link-yt">
+                    <i class="fa-brands fa-youtube"></i> YouTube
+                </a>
+                <a href="https://discord.gg/kzU9Qwtk5j" target="_blank" class="link-item link-dc">
+                    <i class="fa-brands fa-discord"></i> Discord
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+        const container = document.getElementById('tiltContainer');
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-control');
+        const musicIcon = document.getElementById('music-icon');
+
+        // Hiệu ứng 3D
+        container.addEventListener('mousemove', (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 15;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 15;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // HÀM PHÁT NHẠC TỐI ƯU
+        let isStarted = false;
+        function startAudio() {
+            if (!isStarted) {
+                music.play().then(() => {
+                    isStarted = true;
+                    musicIcon.className = 'fa-solid fa-pause';
+                }).catch(err => {
+                    // Nếu vẫn bị chặn, nó sẽ thử lại ở lần tương tác kế tiếp
+                    console.log("Autoplay vẫn đang chờ tương tác người dùng...");
+                });
+            }
+        }
+
+        // Tự kích hoạt nhạc khi chuột di chuyển hoặc có bất kỳ tác động nào
+        window.addEventListener('mousemove', startAudio, { once: false });
+        window.addEventListener('mousedown', startAudio, { once: false });
+        window.addEventListener('keydown', startAudio, { once: false });
+        window.addEventListener('touchstart', startAudio, { once: false });
+
+        // Nút bấm thủ công
+        musicBtn.addEventListener('click', () => {
+            if (music.paused) {
+                music.play();
+                musicIcon.className = 'fa-solid fa-pause';
+            } else {
+                music.pause();
+                musicIcon.className = 'fa-solid fa-play';
+            }
+        });
+
+        // Hạt cầu vồng
+        let hue = 0;
+        document.addEventListener('mousemove', (e) => {
+            const particle = document.createElement('div');
+            particle.className = 'rainbow-particle';
+            document.body.appendChild(particle);
+            const size = Math.random() * 8 + 4 + 'px'; 
+            particle.style.width = size;
+            particle.style.height = size;
+            particle.style.left = e.clientX + 'px';
+            particle.style.top = e.clientY + 'px';
+            particle.style.background = `hsl(${hue}, 100%, 60%)`;
+            particle.style.boxShadow = `0 0 10px hsl(${hue}, 100%, 60%)`;
+            hue = (hue + 5) % 360;
+            setTimeout(() => {
+                particle.style.transform = 'translateY(20px) scale(0)';
+                particle.style.opacity = '0';
+                setTimeout(() => particle.remove(), 600);
+            }, 50);
+        });
+    </script>
+</body>
+</html>
